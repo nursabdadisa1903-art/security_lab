@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Lab - Vulnerable Demo</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+      background: #f4f4f4;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      width: 300px;
+    }
+
+    h1 {
+      color: #d32f2f;
+    }
+
+    pre {
+      background: #333;
+      color: #0f0;
+      padding: 10px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🛡️ Security Lab - Belajar Kerentanan Web</h1>
+  <p><strong>Website ini sengaja dibuat rentan</strong> agar Anda bisa belajar menemukan dan memperbaiki kerentanan.</p>
+
+  <div class="menu">
+    <a href="login.php">
+      <div class="card">
+        <h3>🔑 Login (Broken Auth + SQLi)</h3>
+      </div>
+    </a>
+    <a href="search.php">
+      <div class="card">
+        <h3>🔎 Search (SQL Injection)</h3>
+      </div>
+    </a>
+    <a href="comment.php">
+      <div class="card">
+        <h3>💬 Comment (XSS)</h3>
+      </div>
+    </a>
+    <a href="profile.php?id=1">
+      <div class="card">
+        <h3>👤 Profile (IDOR)</h3>
+      </div>
+    </a>
+    <a href="csrf.php">
+      <div class="card">
+        <h3>🔄 CSRF Demo</h3>
+      </div>
+    </a>
+  </div>
+
+  <h2>Kerentanan yang Disimulasikan:</h2>
+  <ul>
+    <li>SQL Injection</li>
+    <li>Cross-Site Scripting (XSS) Stored & Reflected</li>
+    <li>Broken Authentication</li>
+    <li>Insecure Direct Object Reference (IDOR)</li>
+    <li>CSRF</li>
+    <li>No Input Validation / Sanitization</li>
+  </ul>
+
+  <hr>
+  <p><strong>Petunjuk:</strong> Coba serang website ini. Setelah itu perbaiki kodenya agar aman.</p>
+</body>
+
+</html>

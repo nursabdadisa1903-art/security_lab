@@ -1,0 +1,25 @@
+<?php include 'config.php'; ?>
+<h2>Comment Section (XSS Vulnerable)</h2>
+<form method="POST">
+    Nama: <input type="text" name="nama"><br>
+    Komentar: <textarea name="komentar"></textarea><br>
+    <button>Kirim</button>
+</form>
+
+<?php
+if ($_POST) {
+    $nama = $_POST['nama'];
+    $komentar = $_POST['komentar'];
+    
+    // VULNERABLE - Stored XSS
+    $pdo->query("INSERT INTO comments (nama, komentar) VALUES ('$nama', '$komentar')");
+    echo "<p>Komentar berhasil dikirim!</p>";
+}
+
+// Tampilkan komentar (tanpa htmlspecialchars)
+$comments = $pdo->query("SELECT * FROM comments");
+foreach ($comments as $c) {
+    echo "<p><strong>" . $c['nama'] . ":</strong> " . $c['komentar'] . "</p>";
+}
+?>
+<p><strong>Coba XSS:</strong> <code>&lt;script&gt;alert('XSS!')&lt;/script&gt;</code></p>

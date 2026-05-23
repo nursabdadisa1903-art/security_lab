@@ -1,0 +1,31 @@
+<?php include 'config.php'; session_start(); ?>
+<!DOCTYPE html>
+<html lang="id">
+<head><title>Login - Vulnerable</title></head>
+<body>
+<h2>Login (Sangat Rentan)</h2>
+<form method="POST">
+    Username: <input type="text" name="username"><br><br>
+    Password: <input type="password" name="password"><br><br>
+    <button type="submit">Login</button>
+</form>
+
+<?php
+if ($_POST) {
+    $user = $_POST['username'];
+    $pass = $_POST['password'];
+    
+    // VULNERABLE: SQL Injection
+    $sql = "SELECT * FROM users WHERE username = '$user' AND password = '$pass'";
+    $stmt = $pdo->query($sql);
+    
+    if ($stmt->rowCount() > 0) {
+        echo "<h3 style='color:green'>Login Berhasil! Selamat datang " . htmlspecialchars($user) . "</h3>";
+    } else {
+        echo "<h3 style='color:red'>Login Gagal</h3>";
+    }
+}
+?>
+<p><strong>Coba:</strong> `admin' OR '1'='1` di username</p>
+</body>
+</html>
